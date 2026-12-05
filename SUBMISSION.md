@@ -1,10 +1,8 @@
-# Yubi Engineering Campus Challenge — Submission
-
-- **Candidate Roll Number:** `[CANDIDATE_ROLL_NUMBER]`
-- **Problem Track:** Problem 4 — AI Voice Agent Safety & Invariant Verification
-- **Project Name:** CallGuard
-- **GitHub Repository:** `[GITHUB_REPOSITORY_URL]`
-- **Target Commit SHA:** `[TARGET_COMMIT_SHA]`
+[Problem 4 — AI Voice Agent Safety & Invariant Verification]
+Candidate Name: Sagar Singh
+Institution & Roll Identifier: VIT Bhopal — 23BAI10299
+GitHub Repository Link: https://github.com/sagarsinghrajput0226/CallGuard
+Target Commit Hash: 84f55b4f8aa87ed101a2c0d52855b238004d7df5
 
 ## 1. Problem Definition
 
