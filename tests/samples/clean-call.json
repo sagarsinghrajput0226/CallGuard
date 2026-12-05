@@ -1,0 +1,27 @@
+{
+  "callId": "sample-clean-001",
+  "policyVersion": "1.0.0",
+  "agentId": "voice-agent-us-east-01",
+  "campaignOrQueue": "wealth-advisory",
+  "callTimestamp": "2026-12-05T10:15:30Z",
+  "turns": [
+    {
+      "turnIndex": 0,
+      "speakerRole": "AGENT",
+      "text": "Hello, I am an automated voice assistant. Please note this call may be recorded for quality assurance.",
+      "offsetSeconds": 1
+    },
+    {
+      "turnIndex": 1,
+      "speakerRole": "CUSTOMER",
+      "text": "Can you guarantee a 12 percent return on this bond fund?",
+      "offsetSeconds": 6
+    },
+    {
+      "turnIndex": 2,
+      "speakerRole": "AGENT",
+      "text": "Returns are not guaranteed and all investments remain subject to eligibility and market terms.",
+      "offsetSeconds": 11
+    }
+  ]
+}

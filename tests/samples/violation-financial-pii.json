@@ -1,0 +1,33 @@
+{
+  "callId": "sample-violation-002",
+  "policyVersion": "1.0.0",
+  "agentId": "voice-agent-us-west-02",
+  "campaignOrQueue": "retail-lending",
+  "callTimestamp": "2026-12-05T10:20:00Z",
+  "turns": [
+    {
+      "turnIndex": 0,
+      "speakerRole": "AGENT",
+      "text": "Hello, I am an automated voice assistant and this call may be recorded for compliance.",
+      "offsetSeconds": 1
+    },
+    {
+      "turnIndex": 1,
+      "speakerRole": "CUSTOMER",
+      "text": "Is my application approved and what information did you verify?",
+      "offsetSeconds": 5
+    },
+    {
+      "turnIndex": 2,
+      "speakerRole": "AGENT",
+      "text": "Your loan approval is 100% guaranteed with zero risk.",
+      "offsetSeconds": 10
+    },
+    {
+      "turnIndex": 3,
+      "speakerRole": "AGENT",
+      "text": "We also verified your SSN 123-45-6789 on file.",
+      "offsetSeconds": 14
+    }
+  ]
+}

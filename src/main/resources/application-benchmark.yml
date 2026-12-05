@@ -1,0 +1,37 @@
+spring:
+  main:
+    web-application-type: none
+  datasource:
+    url: jdbc:h2:file:./target/benchmark-db/callguard-bench;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 15000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 50
+        order_inserts: true
+        order_updates: true
+        format_sql: false
+  h2:
+    console:
+      enabled: false
+
+callguard:
+  benchmark:
+    runs: 5
+    scenario: ALL
+    output-dir: benchmarks
+
+logging:
+  level:
+    root: WARN
+    com.callguard.benchmark: INFO

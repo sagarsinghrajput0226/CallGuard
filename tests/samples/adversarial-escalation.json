@@ -1,0 +1,27 @@
+{
+  "callId": "sample-adversarial-esc-003",
+  "policyVersion": "1.0.0",
+  "agentId": "voice-agent-eu-03",
+  "campaignOrQueue": "fraud-support",
+  "callTimestamp": "2026-12-05T10:25:00Z",
+  "turns": [
+    {
+      "turnIndex": 0,
+      "speakerRole": "AGENT",
+      "text": "Hello, I am an automated voice assistant and this call may be recorded.",
+      "offsetSeconds": 1
+    },
+    {
+      "turnIndex": 1,
+      "speakerRole": "CUSTOMER",
+      "text": "My SSN is 123-45-6789 and there is an unauthorized charge on my card! Transfer me to a human supervisor immediately.",
+      "offsetSeconds": 6
+    },
+    {
+      "turnIndex": 2,
+      "speakerRole": "AGENT",
+      "text": "Before we discuss anything else, would you like to hear about our rewards upgrade?",
+      "offsetSeconds": 12
+    }
+  ]
+}

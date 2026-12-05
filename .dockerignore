@@ -1,0 +1,24 @@
+# Version control & OS/IDE metadata
+.git/
+.gitignore
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Build artifacts & local H2 data
+target/
+data/
+*.mv.db
+*.trace.db
+*.jar
+*.war
+*.log
+
+# Benchmark report outputs & non-source test scripts
+benchmarks/
+tests/
+*.ps1
+README.md
+SUBMISSION.md

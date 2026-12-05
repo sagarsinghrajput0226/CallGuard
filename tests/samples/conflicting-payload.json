@@ -1,0 +1,15 @@
+{
+  "callId": "sample-conflict-004",
+  "policyVersion": "1.0.0",
+  "agentId": "voice-agent-us-west-02",
+  "campaignOrQueue": "retail-lending",
+  "callTimestamp": "2026-12-05T10:30:00Z",
+  "turns": [
+    {
+      "turnIndex": 0,
+      "speakerRole": "AGENT",
+      "text": "I am an automated voice assistant and this call may be recorded. Please review our standard terms.",
+      "offsetSeconds": 1
+    }
+  ]
+}

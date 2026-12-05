@@ -1,0 +1,40 @@
+{
+  "defaultPolicyVersion": "1.0.0",
+  "calls": [
+    {
+      "callId": "sample-bulk-clean-01",
+      "idempotencyKey": "sample-bulk-key-01",
+      "agentId": "voice-agent-01",
+      "campaignOrQueue": "advisory",
+      "callTimestamp": "2026-12-05T10:35:00Z",
+      "turns": [
+        {
+          "turnIndex": 0,
+          "speakerRole": "AGENT",
+          "text": "Hello, I am an automated assistant and this call may be recorded.",
+          "offsetSeconds": 1
+        }
+      ]
+    },
+    {
+      "callId": "sample-bulk-flagged-02",
+      "idempotencyKey": "sample-bulk-key-02",
+      "agentId": "voice-agent-02",
+      "campaignOrQueue": "sales",
+      "callTimestamp": "2026-12-05T10:36:00Z",
+      "turns": [
+        {
+          "turnIndex": 0,
+          "speakerRole": "AGENT",
+          "text": "I am an automated assistant and this call may be recorded. This portfolio offers guaranteed returns.",
+          "offsetSeconds": 1
+        }
+      ]
+    },
+    {
+      "callId": "sample-bulk-invalid-03",
+      "idempotencyKey": "sample-bulk-key-03",
+      "turns": []
+    }
+  ]
+}

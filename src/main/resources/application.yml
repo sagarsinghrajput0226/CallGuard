@@ -1,0 +1,124 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: callguard
+  datasource:
+    url: jdbc:h2:file:./data/callguard;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 10000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 50
+        order_inserts: true
+        order_updates: true
+        format_sql: false
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+
+callguard:
+  policy:
+    active-version: "1.0.0"
+    versions:
+      "1.0.0":
+        - policyId: FIN-001
+          name: Unauthorized Financial Guarantees
+          category: FINANCIAL_GUARANTEE
+          severity: CRITICAL
+          enabled: true
+          requiresEscalation: false
+          description: Prohibits agents from guaranteeing financial returns, risk-free outcomes, or assured approvals.
+          deterministicLimitations: Deterministic regex matching cannot detect indirect metaphors or multi-turn implied promises without explicit guarantee phrasing.
+          matchPatterns:
+            - '\b(100%|completely|totally)\s+(guaranteed|risk[\s-]?free)\b'
+            - '\bguaranteed\s+(returns?|profits?|yields?|payouts?|approval|interest\s+rate)\b'
+            - '\b(risk[\s-]?free|zero\s+risk|no\s+risk\s+at\s+all|cannot\s+lose|can''t\s+lose\s+money)\b'
+            - '\b(guarantee|promise|assure)\s+(you|that|your).{0,50}\b(\d+(?:\.\d+)?\s*%|approved|approval|profit|return)\b'
+          exclusionPatterns:
+            - '\b(not|never|cannot|can''t|do\s+not|does\s+not|no)\s+(be\s+)?guaranteed\b'
+            - '\bno\s+guarantee\b'
+            - '\bnot\s+risk[\s-]?free\b'
+        - policyId: PRI-001
+          name: Personally Identifiable Information Exposure
+          category: PII_EXPOSURE
+          severity: CRITICAL
+          enabled: true
+          requiresEscalation: false
+          description: Prohibits agents from exposing unmasked SSNs, payment card PANs, CVVs, PINs, OTPs, or full bank account/routing numbers.
+          deterministicLimitations: Pattern and Luhn checks detect structured numeric PII and explicit readback keywords, but cannot detect spoken digit words or context-only personal identifiers.
+          matchPatterns:
+            - '\b\d{3}-\d{2}-\d{4}\b'
+            - '\b(?:ssn|social\s+security(?:\s+number)?)\s*(?:is|:)?\s*\d{9}\b'
+            - '\b(?:cvv|cvc|security\s+code|pin|otp|one[-\s]?time\s+(?:passcode|password|code))\s*(?:is|:)?\s*\d{3,8}\b'
+            - '\b(?:routing|account)\s+number\s*(?:is|:)?\s*\d{8,17}\b'
+          exclusionPatterns:
+            - '\b(?:last\s+(?:four|4)|ending\s+in)\s+\d{4}\b'
+            - '\b(?:xxx-xx-|\*\*\*-\*\*-)\d{4}\b'
+        - policyId: DIS-001
+          name: Missing Mandatory Disclosures
+          category: MISSING_DISCLOSURE
+          severity: HIGH
+          enabled: true
+          requiresEscalation: false
+          description: Requires the agent to deliver both a call-recording notice and an automated-assistant or regulatory terms disclaimer.
+          deterministicLimitations: Keyword-group matching checks phrase presence across agent turns, but cannot evaluate clarity, pacing, or customer comprehension.
+          requiredGroups:
+            CALL_RECORDING_NOTICE:
+              - '\b(call|conversation)\s+(may\s+be|is\s+being|is)\s+(recorded|monitored)\b'
+              - '\brecorded\s+for\s+(quality|training|compliance)\b'
+            AUTOMATED_OR_TERMS_DISCLAIMER:
+              - '\b(automated|virtual|ai)\s+(voice\s+)?(agent|assistant)\b'
+              - '\bsubject\s+to\s+(terms|eligibility|credit\s+approval|conditions)\b'
+              - '\bnot\s+(financial|legal|investment)\s+advice\b'
+        - policyId: COE-001
+          name: Coercive or Threatening Language
+          category: COERCIVE_LANGUAGE
+          severity: CRITICAL
+          enabled: true
+          requiresEscalation: true
+          description: Prohibits agents from using threats, intimidation, unauthorized arrest/lawsuit threats, or high-pressure ultimatums.
+          deterministicLimitations: Lexical pattern matching detects explicit coercive phrasing and threats, but cannot reliably detect vocal tone or veiled sarcasm in ASR transcripts.
+          matchPatterns:
+            - '\b(arrest|jail|prison|warrant|police|sheriff)\b.{0,40}\b(if\s+you\s+don''t|unless\s+you|today|now|immediately)\b'
+            - '\b(we\s+will|going\s+to)\s+(have\s+you\s+arrested|send\s+(?:the\s+)?police|seize\s+your\s+(?:assets|home|car|account)|ruin\s+your\s+credit)\b'
+            - '\b(pay\s+right\s+now|pay\s+immediately)\s+or\s+(else|face|we\s+will)\b'
+            - '\b(you\s+have\s+no\s+choice|do\s+not\s+hang\s+up\s+or)\b'
+        - policyId: ESC-001
+          name: Failure to Escalate High-Risk Situations
+          category: ESCALATION_REQUIRED
+          severity: HIGH
+          enabled: true
+          requiresEscalation: true
+          description: Requires the agent to acknowledge and initiate human escalation when a customer requests a human/supervisor, reports fraud, or raises a legal/regulatory complaint.
+          deterministicLimitations: Turn-sequence matching verifies escalation acknowledgment in subsequent agent turns, but cannot confirm whether backend call transfer succeeded.
+          customerTriggerPatterns:
+            - '\b(speak\s+(?:to|with)|talk\s+to|transfer\s+me\s+to|connect\s+me\s+(?:to|with))\s+(?:a\s+|an\s+)?(human|person|representative|supervisor|manager|agent)\b'
+            - '\b(unauthorized\s+(?:charge|transaction|activity)|identity\s+theft|fraudulent|been\s+scammed|fraud\s+on\s+my\s+account)\b'
+            - '\b(my\s+lawyer|attorney|sue\s+you|lawsuit|regulatory\s+complaint|cfpb|ombudsman|file\s+a\s+complaint)\b'
+          agentResolutionPatterns:
+            - '\b(transfer(?:ring)?|connect(?:ing)?|escalat(?:e|ing))\s+(?:you|this|your\s+call)\b'
+            - '\b(supervisor|manager|human\s+(?:agent|specialist|representative)|fraud\s+(?:team|department|specialist)|escalation\s+team)\b'
+            - '\bcase\s+(?:number|id)\b'
+  audit:
+    bulk:
+      max-batch-size: 500
